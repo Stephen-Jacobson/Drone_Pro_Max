@@ -6,12 +6,13 @@ class Drone(object):
     sight_range = 0
     lidar = None
 
-    def __init__(self, id, sight_range, values, pos, goal):
+    def __init__(self, id, sight_range, values, pos, goal, colour=None):
         self.id = id
         self.pos = np.array(pos, dtype=np.float32)
         self.goal = np.array(goal, dtype=np.float32)
         self.sight_range = sight_range
         self.values = values
+        self.colour = colour if colour is not None else np.array([1.0, 0.0, 0.0])  # default red
 
     def move(self, direction, amount=1):
         direction = np.array(direction, dtype=np.float32)
@@ -47,6 +48,15 @@ class Drone(object):
     
     def get_id(self):
         return self.id
+    
+    def get_position(self):
+        """Return current position as float array."""
+        return self.pos.copy()
+
+    def get_colour(self):
+        """Get drone colour as RGB array."""
+        return self.colour.copy()
+        
     
     def get_sight_range(self):
         return self.sight_range
